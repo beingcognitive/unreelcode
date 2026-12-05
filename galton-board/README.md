@@ -7,7 +7,7 @@ can say where any one ball will land. The film follows the first ball, a brass o
 the rest. **The pile they make is a bell curve:** 2.56 bins wide where the textbook says 2.45. Every bounce is
 simulated at true size, and every knock you hear is read from the same simulation.
 
-**Watch:** download it from the [`galton-board-v1` release](https://github.com/beingcognitive/unreelcode/releases/tag/galton-board-v1):
+**Watch:** [on Instagram](https://www.instagram.com/p/DgjELIdxutw/), [on YouTube](https://youtube.com/shorts/Ldw-pvoLccU), or download it from the [`galton-board-v1` release](https://github.com/beingcognitive/unreelcode/releases/tag/galton-board-v1):
 70 s, 1080x1920 (9:16), 30 fps, with sound.
 
 <br clear="right">

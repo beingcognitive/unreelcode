@@ -19,6 +19,7 @@ time.
 | <img src="media/you-are-free.jpg" width="120"> | [**You are free**](you-are-free/)<br>[▶ Instagram](https://www.instagram.com/p/DfuoYNoRwqH/)<br>[▶ YouTube](https://youtube.com/shorts/UckFu8o9mYc) | A point of light grows a cage around itself, breaks it, and flies. 90,000 points of light become a flock, a phoenix, then three words. One Node script computes every pixel and every audio sample. Not a simulation: the motion is designed by hand. |
 | <img src="media/a-letter-on-the-wind.jpg" width="120"> | [**A letter on the wind**](a-letter-on-the-wind/)<br>[▶ Instagram](https://www.instagram.com/p/DfupzUKxps7/)<br>[▶ YouTube](https://youtube.com/shorts/FjUaQiyQR7o) | A girl on a clifftop throws a paper plane, and the film follows it round a lighthouse, over a meadow and out to sea. One Blender Python script builds every mesh, material and camera move and synthesises the music. Not a simulation: the flight is a hand-drawn curve. |
 | <img src="media/pendulum-wave.jpg" width="120"> | [**20 pendulums, 1 push**](pendulum-wave/)<br>[▶ Instagram](https://www.instagram.com/p/DgNM0kDxkKb/)<br>[▶ YouTube](https://youtube.com/shorts/E4ifQ94O8Ik) | A flat board pushes 20 pendulums out together, each a little shorter than the last. They break into waves, rows and a tangle, and at exactly 60 seconds every ball is back on one straight row. Each ball plays its note as it crosses a glowing line. |
+| <img src="media/galton-board.jpg" width="120"> | [**Chance has a shape**](galton-board/) | A wheel hands 440 steel balls, one at a time, into 24 rows of pins. Nobody can say where any one ball will land, and the film follows the first, a brass one, all the way down. Every bounce is one simulation at true size, and every knock you hear is read from it. Then the pile takes a shape. |
 
 **Watch:** on Instagram at [@unreelcode](https://www.instagram.com/unreelcode/) and YouTube at
 [@unreelcode](https://www.youtube.com/@unreelcode), or download each film (1080x1920, with sound)
@@ -44,6 +45,9 @@ from its own [release](https://github.com/beingcognitive/unreelcode/releases).
 - **The pendulum wave is integrated, not timed.** Each length is solved for its own swing, and every swing and
   every note after the release comes from the simulation. The board's push, the camera, the glow's look and the
   drone are display only.
+- **The Galton board is one MuJoCo simulation at true size.** Only the feed wheel's speed is set by hand; which way
+  a ball goes at each pin comes out of the contacts. The bounce is a chosen value, the seed was picked from several
+  runs, and one cut skips 10 seconds: its README lists every run.
 - Each film's README separates what is simulated, what is guided and what is only display, and lists its known flaws.
 - The music is synthesised in code and checked by measurement (loudness, peaks, timing).
 

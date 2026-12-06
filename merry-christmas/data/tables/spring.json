@@ -1,0 +1,1 @@
+{"recoil": -1, "range_units": "rad", "range": [-0.35, 0.07], "limit_solref": [0.01, 0.15], "zeta": 0.15, "axis": [0, 1, 0.2], "density": 200, "f": 3.5, "mochi": {"u": 0.18, "r": 0.12, "gap": 0.003, "K": 150, "B": 1.5, "side": -2.5, "body": true, "mass": 0.3, "f": 1.75, "zeta": 0.1, "travel": 0.04, "seat": "saddle"}, "hook_tip_deg": 40}

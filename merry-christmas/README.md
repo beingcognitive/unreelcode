@@ -8,7 +8,7 @@ first touches a pot is the moment its note sounds. The sleigh is never steered i
 snowman had to be placed where the sliding sleigh would be on the beat. Joy to the World by day, then Deck the Halls
 at dusk, then the last three notes on a ramp and a take-off into the sky.
 
-**Watch:** download it from the [`merry-christmas-v1` release](https://github.com/beingcognitive/unreelcode/releases/tag/merry-christmas-v1):
+**Watch:** [on Instagram](https://www.instagram.com/p/Dgl-BgtRQwP/), [on YouTube](https://youtube.com/shorts/XZnFALPqkzE), or download it from the [`merry-christmas-v1` release](https://github.com/beingcognitive/unreelcode/releases/tag/merry-christmas-v1):
 60 s, 1080x1920 (9:16), 30 fps, with sound.
 
 <br clear="right">

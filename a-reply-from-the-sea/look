@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+mkdir -p cache
+clang++ -O3 -ffast-math -std=c++17 -mcpu=native film.cpp -o cache/film
+time cache/film ${WIDTH:-540} ${HEIGHT:-960} still "$@"
+${PY:-../.venv/bin/python} - "$@" <<'PY'
+from PIL import Image
+import sys
+for t in sys.argv[1:]:
+ f='cache/f'+t
+ Image.open(f+'.ppm').save(f+'.jpg',quality=95,subsampling=0)
+PY

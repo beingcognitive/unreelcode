@@ -3,11 +3,12 @@
 <h1 align="center">unreel()</h1>
 
 <p align="center"><b>Films written in code, not filmed.</b><br>
-Made by Claude Code (Opus 5.5, then Fable 5.2) · directed by <a href="https://github.com/beingcognitive">being.cognitive</a></p>
+Made by Claude Code (Opus 5.5, then Fable 5.2) and Codex (gpt-6.3-astra) · directed by <a href="https://github.com/beingcognitive">being.cognitive</a></p>
 
 Every frame here is computed: no camera, no hand animation, music synthesised in code. Each folder holds the complete
 code for one film, plus notes on what is simulated, what is guided and what is only display. Films are added one at a
-time.
+time. Most were made by Claude Code; A reply from the sea was made by OpenAI's Codex. Each film's README names the
+agent that made it.
 
 | | Film | What it is |
 |---|---|---|
@@ -22,6 +23,7 @@ time.
 | <img src="media/galton-board.jpg" width="120"> | [**Chance has a shape**](galton-board/)<br>[▶ Instagram](https://www.instagram.com/p/DgjELIdxutw/)<br>[▶ YouTube](https://youtube.com/shorts/Ldw-pvoLccU) | A wheel hands 440 steel balls, one at a time, into 24 rows of pins. Nobody can say where any one ball will land, and the film follows the first, a brass one, all the way down. Every bounce is one simulation at true size, and every knock you hear is read from it. Then the pile takes a shape. |
 | <img src="media/merry-christmas.jpg" width="120"> | [**Merry Christmas from unreel()**](merry-christmas/)<br>[▶ Instagram](https://www.instagram.com/p/Dgl-BgtRQwP/)<br>[▶ YouTube](https://youtube.com/shorts/XZnFALPqkzE) | A sleigh ride down a snowy hill, seen from the sleigh. 125 snowmen hold up pots, and a candy cane strikes each one exactly on its note: Joy to the World, then Deck the Halls at dusk. The sleigh only slides; every snowman was placed where the simulated sleigh would be on the beat. |
 | <img src="media/o-christmas-tree.jpg" width="120"> | [**O Christmas Tree, one bell per note**](o-christmas-tree/)<br>[▶ Instagram](https://www.instagram.com/p/Dg1qdNFR5Xu/)<br>[▶ YouTube](https://youtube.com/shorts/YjY9vRMsAcM) | A mochi sleds down a slide that spirals round a 62-metre Christmas tree, and its candy cane strikes 107 golden bells, one per note; the second verse is steeper and faster. The sled only slides, and one simulation hangs every bell where the cane will meet it on the beat. Then a jump into the snow, and the lights climb to the star. |
+| <img src="media/a-reply-from-the-sea.jpg" width="120"> | [**A reply from the sea**](a-reply-from-the-sea/)<br>[▶ Instagram](https://www.instagram.com/p/DhGHSt8xCo3/)<br>[▶ YouTube](https://youtube.com/shorts/Wmk_8vjCZ00) | A jellyfish sends three notes into the ocean. A humpback whale listens and answers, two octaves down, and a light falls from its eye to a little turtle in a reef, which carries it back to the surface and sends the notes back. Every frame is drawn by one C++ program on the CPU, and the music is synthesised in code. Not a simulation: every movement is designed. Made by Codex. |
 
 **Watch:** on Instagram at [@unreelcode](https://www.instagram.com/unreelcode/) and YouTube at
 [@unreelcode](https://www.youtube.com/@unreelcode), or download each film (1080x1920, with sound)
@@ -53,12 +55,17 @@ from its own [release](https://github.com/beingcognitive/unreelcode/releases).
 - **The Christmas sleigh is solved first, then simulated.** The sleigh's speed is one equation along the track, and the
   125 snowmen are placed from it; then one MuJoCo run strikes every pot, each first contact within 0.2 ms of its note.
   The camera's moves after the take-off, the climb after the apex, dusk and the decorations are display only.
+- **A reply from the sea is not a simulation.** A jellyfish, a humpback and a sea turtle pass three notes along; every
+  movement is a designed function of time. One C++ program draws it on the CPU with its own triangle rasteriser; the
+  sun shafts are refracted at the surface with Snell's law, the rings of sound are drawn, not propagated. It is the
+  first film here made by Codex (gpt-6.3-astra), and the first in C++.
 - Each film's README separates what is simulated, what is guided and what is only display, and lists its known flaws.
 - The music is synthesised in code and checked by measurement (loudness, peaks, timing).
 
 ## Running the code
 Python 3.11 on macOS (Apple Silicon), with ffmpeg on PATH. The fluid solver runs on the GPU through moderngl
-(OpenGL 4.1).
+(OpenGL 4.1). Some films also need Blender, MuJoCo or Node, and A reply from the sea needs Clang (C++17); each film's
+README says what it needs.
 ```
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 cd ink && ../.venv/bin/python render.py hook     # see ink/README.md for the full build
@@ -71,7 +78,7 @@ Renders are cached in `cache/` and finished films are written to `out/` (both gi
 
 Music: J. S. Bach, Prelude in C major, BWV 846 (public domain), synthesised in code.
 
-Unofficial project, not affiliated with Anthropic.
+Unofficial project, not affiliated with Anthropic or OpenAI.
 
 ## License
 [MIT](LICENSE): use, remix and share the code freely, with the copyright notice kept.

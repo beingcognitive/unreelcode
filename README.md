@@ -3,7 +3,7 @@
 <h1 align="center">unreel()</h1>
 
 <p align="center"><b>Films written in code, not filmed.</b><br>
-Made by Claude Code (Opus 5.5, then Fable 5.2) and Codex (gpt-6.3-astra) · directed by <a href="https://github.com/beingcognitive">being.cognitive</a></p>
+Made by Claude Code (Opus 5.5, Fable 5.2, Opus 5.6) and Codex (gpt-6.3-astra) · directed by <a href="https://github.com/beingcognitive">being.cognitive</a></p>
 
 Every frame here is computed: no camera, no hand animation, music synthesised in code. Each folder holds the complete
 code for one film, plus notes on what is simulated, what is guided and what is only display. Films are added one at a
@@ -24,6 +24,7 @@ agent that made it.
 | <img src="media/merry-christmas.jpg" width="120"> | [**Merry Christmas from unreel()**](merry-christmas/)<br>[▶ Instagram](https://www.instagram.com/p/Dgl-BgtRQwP/)<br>[▶ YouTube](https://youtube.com/shorts/XZnFALPqkzE) | A sleigh ride down a snowy hill, seen from the sleigh. 125 snowmen hold up pots, and a candy cane strikes each one exactly on its note: Joy to the World, then Deck the Halls at dusk. The sleigh only slides; every snowman was placed where the simulated sleigh would be on the beat. |
 | <img src="media/o-christmas-tree.jpg" width="120"> | [**O Christmas Tree, one bell per note**](o-christmas-tree/)<br>[▶ Instagram](https://www.instagram.com/p/Dg1qdNFR5Xu/)<br>[▶ YouTube](https://youtube.com/shorts/YjY9vRMsAcM) | A mochi sleds down a slide that spirals round a 62-metre Christmas tree, and its candy cane strikes 107 golden bells, one per note; the second verse is steeper and faster. The sled only slides, and one simulation hangs every bell where the cane will meet it on the beat. Then a jump into the snow, and the lights climb to the star. |
 | <img src="media/a-reply-from-the-sea.jpg" width="120"> | [**A reply from the sea**](a-reply-from-the-sea/)<br>[▶ Instagram](https://www.instagram.com/p/DhGHSt8xCo3/)<br>[▶ YouTube](https://youtube.com/shorts/Wmk_8vjCZ00) | A jellyfish sends three notes into the ocean. A humpback whale listens and answers, two octaves down, and a light falls from its eye to a little turtle in a reef, which carries it back to the surface and sends the notes back. Every frame is drawn by one C++ program on the CPU, and the music is synthesised in code. Not a simulation: every movement is designed. Made by Codex. |
+| <img src="media/jingle-bells.jpg" width="120"> | [**Jingle Bells, but someone's asleep in the bell**](jingle-bells/)<br>[▶ Instagram](https://www.instagram.com/p/DhUm8yJxA7x/)<br>[▶ YouTube](https://youtube.com/shorts/VqHsG4hFeEQ) | A mochi swings at a golden bell and it goes thunk: a chick is asleep inside. The band plays on, 25 singers fill the tree, and at 0:33 the bell finally rings. One camera flies through the whole song without a cut. One C++ program draws it on the CPU, and the score it is synthesised from also cues every player. Not a simulation: every movement is designed. |
 
 **Watch:** on Instagram at [@unreelcode](https://www.instagram.com/unreelcode/) and YouTube at
 [@unreelcode](https://www.youtube.com/@unreelcode), or download each film (1080x1920, with sound)
@@ -59,13 +60,16 @@ from its own [release](https://github.com/beingcognitive/unreelcode/releases).
   movement is a designed function of time. One C++ program draws it on the CPU with its own triangle rasteriser; the
   sun shafts are refracted at the surface with Snell's law, the rings of sound are drawn, not propagated. It is the
   first film here made by Codex (gpt-6.3-astra), and the first in C++.
+- **Jingle Bells is not a simulation, and it is one take.** One lens flies through 55 seconds without a cut and lands on
+  its first frame. The score cues every strike, mouth and hop; only the fill of the five cola bottles comes from a
+  physical model of their pitch. Its band and renderer began in an earlier, unpublished film by Codex.
 - Each film's README separates what is simulated, what is guided and what is only display, and lists its known flaws.
 - The music is synthesised in code and checked by measurement (loudness, peaks, timing).
 
 ## Running the code
 Python 3.11 on macOS (Apple Silicon), with ffmpeg on PATH. The fluid solver runs on the GPU through moderngl
-(OpenGL 4.1). Some films also need Blender, MuJoCo or Node, and A reply from the sea needs Clang (C++17); each film's
-README says what it needs.
+(OpenGL 4.1). Some films also need Blender, MuJoCo or Node, and A reply from the sea and Jingle Bells need Clang
+(C++17); each film's README says what it needs.
 ```
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 cd ink && ../.venv/bin/python render.py hook     # see ink/README.md for the full build

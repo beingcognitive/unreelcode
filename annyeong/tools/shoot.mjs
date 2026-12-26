@@ -1,0 +1,13 @@
+// stills: node shoot.mjs still out.png W H sub t1 t2 ...   |  frames a..b of the film: node shoot.mjs film a b out.mkv
+import {createRequire} from 'module';import fs from 'fs';import http from 'http';import {spawn} from 'child_process';import path from 'path';import {fileURLToPath} from 'url';
+const require=createRequire(process.env.PLAYWRIGHT_FROM||import.meta.url),{chromium}=require('playwright-core');const here=path.dirname(fileURLToPath(import.meta.url)),rd=f=>fs.readFileSync(path.join(here,'../src',f),'utf8');
+const [,,mode,...a]=process.argv;const b=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});
+const p=await b.newPage();p.on('pageerror',e=>console.log('[err]',e.message));p.on('console',m=>console.log('[page]',m.text().slice(0,400)));
+await p.setContent('<meta charset=utf-8><canvas></canvas><script>const GLSL='+JSON.stringify(rd('film.glsl'))+';\n'+rd('film.js')+';\nwindow.V1=film(document.querySelector("canvas"));</script>');
+if(mode==='still'){const [out,W,H,sub,...ts]=a;const n=ts.length;for(let i=0;i<n;i++){const u=await p.evaluate(([W,H,sub,T])=>{V1.size(W,H);V1.draw([...Array(sub)].map((_,j)=>T+((j+.5)/sub-.5)/120));return document.querySelector('canvas').toDataURL('image/png')},[+W,+H,+sub,+ts[i]]);fs.writeFileSync(n>1?out.replace('.png',`-${String(i).padStart(2,'0')}.png`):out,Buffer.from(u.split(',')[1],'base64'))}}
+else{const [f0,f1,out]=a,W=1080,H=1920,SUB=6;const ff=spawn('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r','60','-i','-','-vf','vflip,format=gbrp','-c:v','libx264rgb','-preset','ultrafast','-qp','0','-g','1',out].map(x=>x==='vflip,format=gbrp'?'vflip,format=rgb24':x),{stdio:['pipe','inherit','inherit']});
+ const srv=http.createServer((q,r)=>{const c=[];q.on('data',d=>c.push(d));q.on('end',()=>{const B=Buffer.concat(c),ok=()=>{r.writeHead(204);r.end()};ff.stdin.write(B)?ok():ff.stdin.once('drain',ok)})});await new Promise(r=>srv.listen(0,'127.0.0.1',r));const port=srv.address().port,t0=Date.now();
+ await p.evaluate(([W,H])=>{V1.size(W,H);window.px=new Uint8Array(W*H*4)},[W,H]);
+ for(let f=+f0;f<=+f1;f++){await p.evaluate(async([f,W,H,SUB,port])=>{const T=(f+.5)/60;V1.draw([...Array(SUB)].map((_,j)=>T+((j+.5)/SUB-.5)/120));V1.g.readPixels(0,0,W,H,V1.g.RGBA,V1.g.UNSIGNED_BYTE,px);await fetch(`http://127.0.0.1:${port}/`,{method:'POST',body:px.slice(),mode:'no-cors'})},[f,W,H,SUB,port]);const n=f-f0+1;if(n%120==0)console.log(n,((Date.now()-t0)/n).toFixed(0)+' ms/frame')}
+ ff.stdin.end();await new Promise(r=>ff.on('close',r));srv.close();}
+await b.close();

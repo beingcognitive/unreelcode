@@ -1,0 +1,7 @@
+{
+  "name": "annyeong",
+  "private": true,
+  "type": "commonjs",
+  "description": "Records the film from headless Chrome",
+  "dependencies": { "playwright-core": "1.66.1" }
+}

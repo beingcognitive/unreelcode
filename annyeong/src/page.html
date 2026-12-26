@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>안녕</title>
+<meta name="claude:search" content="안녕, a 64-second film drawn live in the browser. A small animated child in a red knit hat says goodbye to a puppy on a mirror-still shore at sunset, walks away backwards, waving, until the child is a small figure with a lantern under the stars, and then the same frames run backwards and become a reunion. The viewer can play it, scrub it, or turn time around; picture and music are the same in both directions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#120f24;color:#f6e9da;font:17px/1.75 "Nanum Myeongjo","AppleMyungjo","Noto Serif KR",serif;word-break:keep-all}
+main{min-height:100%;display:grid;grid-template-columns:auto minmax(0,24rem);gap:clamp(24px,6vw,88px);align-items:center;justify-content:center;padding:24px}
+#film{position:relative;height:min(calc(100vh - 48px),1100px);aspect-ratio:9/16;background:#d9b48c;cursor:pointer}
+canvas{width:100%;height:100%;display:block}
+h1{font-weight:400;font-size:52px;line-height:1.05;margin:0 0 20px}
+p{margin:0 0 16px}
+.bar{display:flex;gap:8px;margin:28px 0 8px}
+button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border:0;background:#f0a35e;color:#1b1430;cursor:pointer}
+#back{background:#3a2d5c;color:#f6e9da}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+input{width:100%;height:44px;margin:0;accent-color:#f0a35e;cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:#c9b6cf;margin-top:-6px}
+#msg{font-size:14px;color:#c9b6cf;min-height:1.75em;margin-top:14px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:0 0 32px;gap:24px;justify-items:center}#film{height:auto;width:min(100%,calc(86vh*9/16))}section{padding:0 20px;width:100%}h1{font-size:40px}}
+</style></head><body>
+<main>
+<div id="film"><canvas aria-label="해 질 녘 물가에서 헤어지는 아이와 강아지"></canvas></div>
+<section>
+<h1>안녕</h1>
+<p>한국어는 헤어질 때와 만날 때 같은 말을 씁니다.</p>
+<p>이 영상의 뒤쪽 32초는 앞쪽 32초를 그대로 거꾸로 튼 것입니다. 모래시계만 예외이고, 새로 그린 장면은 없습니다. 음악도 거꾸로 틀면 같은 곡입니다.</p>
+<div class="bar"><button id="play">소리와 함께 보기</button><button id="back">시간 뒤집기</button></div>
+<input id="t" type="range" min="0" max="64" step="0.01" value="0" aria-label="시간">
+<div class="ends"><span>안녕</span><span>밤</span><span>안녕</span></div>
+<div id="msg" role="status"></div>
+</section>
+</main>
+<script>
+const GLSL=/*GLSL*/"";
+/*FILM*/
+const HALF_SONG="/*MP3*/"; // only the goodbye is stored; the return is made here by reversing it
+{
+const $=i=>document.getElementById(i),cv=document.querySelector('canvas'),msg=$('msg');let T=2.6,dir=1,on=false,ctx,song,src,t0=0,T0=0,scale=1,slow=0,last=0,V;
+const now=()=>{if(!on)return T;const e=(ctx.currentTime-t0)*dir;return ((T0+e)%FULL+FULL)%FULL};
+const stop=()=>{if(src){src.onended=null;src.stop();src=null}};
+function start(){stop();T0=T;t0=ctx.currentTime;src=ctx.createBufferSource();src.buffer=song;src.loop=true;src.connect(ctx.destination);src.start(0,dir>0?T:(FULL-T)%FULL)}
+async function load(){ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();const b=Uint8Array.from(atob(HALF_SONG),c=>c.charCodeAt(0)),h=await ctx.decodeAudioData(b.buffer),n=Math.round(HALF*h.sampleRate);song=ctx.createBuffer(h.numberOfChannels,2*n,h.sampleRate);for(let c=0;c<h.numberOfChannels;c++){const a=h.getChannelData(c),o=song.getChannelData(c);for(let i=0;i<n;i++)o[i]=o[2*n-1-i]=a[i]||0}}
+async function toggle(){try{if(!song){msg.textContent='음악을 준비합니다';await load();msg.textContent='';T=0}if(on){T=now();on=false;stop()}else{await ctx.resume();on=true;start();last=0}}catch(e){msg.textContent='이 브라우저에서는 소리를 재생하지 못했습니다.'}$('play').textContent=on?'멈추기':'이어 보기';paint()}
+function fit(){const r=$('film').getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2)*scale,w=Math.max(180,Math.round(r.width*d));V.size(w,Math.round(w*16/9))}
+function paint(){V.draw(on?[T]:[T,T,T,T]);$('t').value=T}
+function loop(ms){if(on){T=now();if(last){const dt=ms-last;slow=slow*.9+dt*.1;if(slow>30&&scale>.4){scale*=.8;slow=16;fit()}}last=ms;paint()}requestAnimationFrame(loop)}
+try{V=film(cv);fit();paint();requestAnimationFrame(loop);addEventListener('resize',()=>{fit();paint()});
+$('play').onclick=$('film').onclick=toggle;$('back').onclick=()=>{T=now();dir=-dir;if(on)start();else if(!song)toggle();msg.textContent=dir<0?'지금은 영상 전체가 거꾸로 흐릅니다. 달라진 것이 있나요?':''};
+$('t').oninput=e=>{T=+e.target.value;if(on)start();paint()}}catch(e){msg.textContent='이 브라우저에서는 영상을 그릴 수 없습니다. WebGL2가 필요합니다.'}
+}
+</script></body></html>

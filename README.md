@@ -7,8 +7,8 @@ Made by Claude Code (Opus 5.5, Fable 5.2, Opus 5.6) and Codex (gpt-6.3-astra) ·
 
 Every frame here is computed: no camera, no hand animation, music synthesised in code. Each folder holds the complete
 code for one film, plus notes on what is simulated, what is guided and what is only display. Films are added one at a
-time. Most were made by Claude Code; A reply from the sea was made by OpenAI's Codex. Each film's README names the
-agent that made it.
+time. Claude Code made most of them. OpenAI Codex made *A reply from the sea* and *Snow Choir*.
+Each film's README credits its maker.
 
 | | Film | What it is |
 |---|---|---|
@@ -26,6 +26,7 @@ agent that made it.
 | <img src="media/a-reply-from-the-sea.jpg" width="120"> | [**A reply from the sea**](a-reply-from-the-sea/)<br>[▶ Instagram](https://www.instagram.com/p/DhGHSt8xCo3/)<br>[▶ YouTube](https://youtube.com/shorts/Wmk_8vjCZ00) | A jellyfish sends three notes into the ocean. A humpback whale listens and answers, two octaves down, and a light falls from its eye to a little turtle in a reef, which carries it back to the surface and sends the notes back. Every frame is drawn by one C++ program on the CPU, and the music is synthesised in code. Not a simulation: every movement is designed. Made by Codex. |
 | <img src="media/jingle-bells.jpg" width="120"> | [**Jingle Bells, but someone's asleep in the bell**](jingle-bells/)<br>[▶ Instagram](https://www.instagram.com/p/DhUm8yJxA7x/)<br>[▶ YouTube](https://youtube.com/shorts/VqHsG4hFeEQ) | A mochi swings at a golden bell and it goes thunk: a chick is asleep inside. The band plays on, 25 singers fill the tree, and at 0:33 the bell finally rings. One camera flies through the whole song without a cut. One C++ program draws it on the CPU, and the score it is synthesised from also cues every player. Not a simulation: every movement is designed. |
 | <img src="media/annyeong.jpg" width="120"> | [**안녕 (Annyeong)**](annyeong/)<br>[▶ Instagram](https://www.instagram.com/p/Dhazw2HxAtI/)<br>[▶ YouTube](https://youtube.com/shorts/5uZ2fsI1uyc) | In Korean, goodbye and hello are the same word. A child says goodbye to a puppy at sunset and backs away until only a lamp is left; an hourglass turns over, the same 32 seconds play in reverse, and it is a hello. The picture and the music both mirror. One shader draws it all, in the browser. Not a simulation: every movement is designed. |
+| <img src="media/snow-choir.jpg" width="120" alt="A pink conductor waves in front of a choir and a 2027 clock"> | [**Snow Choir**](snow-choir/)<br>[▶ Instagram](https://www.instagram.com/p/DhmI1cSRwTS/)<br>[▶ YouTube](https://youtube.com/shorts/3cJmuAG90WI) | Follow a little train through the glass of a snow globe. Inside, 25 tiny mochi sing Beethoven’s *Ode to Joy* to welcome 2027. Listen for the two sides of the choir answering each other, and watch for the conductor’s solo. |
 
 **Watch:** on Instagram at [@unreelcode](https://www.instagram.com/unreelcode/) and YouTube at
 [@unreelcode](https://www.youtube.com/@unreelcode), or download each film (1080x1920, with sound)
@@ -66,26 +67,31 @@ from its own [release](https://github.com/beingcognitive/unreelcode/releases).
   physical model of their pitch. Its band and renderer began in an earlier, unpublished film by Codex.
 - **안녕 (Annyeong) is one half and its reverse.** Only the goodbye is written; the hello is the same frames in reverse
   order, and the music is its own mirror image. The hourglass is the one exception. Not a simulation.
+- **Snow Choir puts the listener on the camera.** The C++ renderer exports the singers, train and fireworks in
+  camera coordinates 60 times a second. A Python synthesiser uses measured ear responses to place them in stereo.
+  The score cues the movements. The glass, snow and fireworks are stylised.
 - Each film's README separates what is simulated, what is guided and what is only display, and lists its known flaws.
 - The music is synthesised in code and checked by measurement (loudness, peaks, timing).
 
 ## Running the code
 Python 3.11 on macOS (Apple Silicon), with ffmpeg on PATH. The fluid solver runs on the GPU through moderngl
-(OpenGL 4.1). Some films also need Blender, MuJoCo or Node (안녕 also Google Chrome), and A reply from the sea and Jingle Bells need Clang
-(C++17); each film's README says what it needs.
+(OpenGL 4.1). Some films also need Blender, MuJoCo or Node (안녕 also uses Google Chrome).
+A reply from the sea, Jingle Bells and Snow Choir use C++17. Each film's README lists its requirements.
 ```
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 cd ink && ../.venv/bin/python render.py hook     # see ink/README.md for the full build
 ```
-Renders are cached in `cache/` and finished films are written to `out/` (both git-ignored).
+Most films use `cache/` and `out/`. [Snow Choir](snow-choir/) keeps its intermediate files in `build/`.
 
 `lib/` holds the physics, renderer and score shared by the films that throw things to music.
 
 `media/avatar_selfportrait.py` draws the account's avatar, `( ^ ‿ ^ )`, in wet ink with the Ink film's solver.
 
-Music: J. S. Bach, Prelude in C major, BWV 846 (public domain), synthesised in code.
+The films include arrangements of J. S. Bach’s Prelude in C major, BWV 846, and Beethoven’s *Ode to Joy*.
+See the individual films for score and performance credits.
 
 Unofficial project, not affiliated with Anthropic or OpenAI.
 
 ## License
-[MIT](LICENSE): use, remix and share the code freely, with the copyright notice kept.
+The code is available under the [MIT license](LICENSE). Keep the copyright notice with your copies.
+Snow Choir includes [separately credited ear measurements and a font](snow-choir/NOTICE).
